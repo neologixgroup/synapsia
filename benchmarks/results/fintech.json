@@ -1,0 +1,482 @@
+{
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "configs": {
+    "SynapsIA, threshold 16": {
+      "n": 2000,
+      "days": 240,
+      "propagate": true,
+      "alert_threshold": 16.0,
+      "risk_decay": 0.98,
+      "z_floor": 1.0,
+      "rules": [
+        10,
+        15,
+        20,
+        30
+      ],
+      "cure_days": 30
+    },
+    "SynapsIA, threshold 20": {
+      "n": 2000,
+      "days": 240,
+      "propagate": true,
+      "alert_threshold": 20.0,
+      "risk_decay": 0.98,
+      "z_floor": 1.0,
+      "rules": [
+        10,
+        15,
+        20,
+        30
+      ],
+      "cure_days": 30
+    },
+    "SynapsIA, threshold 20, no propagation": {
+      "n": 2000,
+      "days": 240,
+      "propagate": false,
+      "alert_threshold": 20.0,
+      "risk_decay": 0.98,
+      "z_floor": 1.0,
+      "rules": [
+        10,
+        15,
+        20,
+        30
+      ],
+      "cure_days": 30
+    }
+  },
+  "detection": {
+    "SynapsIA, threshold 16": {
+      "recall": 0.9994708994708995,
+      "lead_days_mean_of_seed_medians": 65.55,
+      "precision": 0.7647331910263584,
+      "false_alarms_per_1000": 25.45,
+      "alarms_on_healthy_per_1000": 0.0
+    },
+    "SynapsIA, threshold 20": {
+      "recall": 0.9968342378336378,
+      "lead_days_mean_of_seed_medians": 38.95,
+      "precision": 0.8660332444322716,
+      "false_alarms_per_1000": 10.95,
+      "alarms_on_healthy_per_1000": 0.0
+    },
+    "Rule: 10 days past due": {
+      "recall": 1.0,
+      "lead_days_mean_of_seed_medians": 50.0,
+      "precision": 0.3287203401954659,
+      "false_alarms_per_1000": 154.35,
+      "alarms_on_healthy_per_1000": 0.65
+    },
+    "Rule: 15 days past due": {
+      "recall": 1.0,
+      "lead_days_mean_of_seed_medians": 45.0,
+      "precision": 0.41346117063289617,
+      "false_alarms_per_1000": 89.65,
+      "alarms_on_healthy_per_1000": 0.0
+    },
+    "Rule: 20 days past due": {
+      "recall": 1.0,
+      "lead_days_mean_of_seed_medians": 40.0,
+      "precision": 0.5468071170335573,
+      "false_alarms_per_1000": 42.6,
+      "alarms_on_healthy_per_1000": 0.0
+    },
+    "Rule: 30 days past due": {
+      "recall": 1.0,
+      "lead_days_mean_of_seed_medians": 30.0,
+      "precision": 0.9753613037401155,
+      "false_alarms_per_1000": 0.9,
+      "alarms_on_healthy_per_1000": 0.0
+    },
+    "Rule: 10 days past due, 30-day cure period": {
+      "recall": 1.0,
+      "lead_days_mean_of_seed_medians": 80.0,
+      "precision": 0.6191159287297364,
+      "false_alarms_per_1000": 57.35,
+      "alarms_on_healthy_per_1000": 0.65
+    },
+    "Rule: 15 days past due, 30-day cure period": {
+      "recall": 1.0,
+      "lead_days_mean_of_seed_medians": 75.0,
+      "precision": 0.7614001353890097,
+      "false_alarms_per_1000": 28.2,
+      "alarms_on_healthy_per_1000": 0.0
+    },
+    "Rule: 20 days past due, 30-day cure period": {
+      "recall": 1.0,
+      "lead_days_mean_of_seed_medians": 40.0,
+      "precision": 0.8734216992274716,
+      "false_alarms_per_1000": 10.75,
+      "alarms_on_healthy_per_1000": 0.0
+    },
+    "Rule: 30 days past due, 30-day cure period": {
+      "recall": 1.0,
+      "lead_days_mean_of_seed_medians": 30.0,
+      "precision": 1.0,
+      "false_alarms_per_1000": 0.0,
+      "alarms_on_healthy_per_1000": 0.0
+    },
+    "SynapsIA, threshold 20, no propagation": {
+      "recall": 0.9957911847302832,
+      "lead_days_mean_of_seed_medians": 26.95,
+      "precision": 0.9014271090796122,
+      "false_alarms_per_1000": 7.15,
+      "alarms_on_healthy_per_1000": 0.0
+    }
+  },
+  "science": [
+    {
+      "seed": 1,
+      "verdicts": {
+        "reminder_2d_before": "confirmed",
+        "reminder_same_day": "discarded",
+        "friendly_tone": "discarded"
+      },
+      "correct_law": true,
+      "false_laws": 0,
+      "wrong_condition_laws": 0,
+      "realized_effect": -2.6633499170812605,
+      "laws": [
+        {
+          "id": "reminder_2d_before__income_payday",
+          "says": "A reminder 2 days before the due date reduces days_late by 2.89 (condition: income=payday)",
+          "hypothesis": "reminder_2d_before",
+          "action": "send_reminder",
+          "params": {
+            "when": "2_days_before"
+          },
+          "metric": "days_late",
+          "condition": "income=payday",
+          "effect": -2.8948526713134313,
+          "low": -3.168430198083536,
+          "high": -2.6212751445433264,
+          "rounds": 2,
+          "units": 603,
+          "status": "confirmed",
+          "true_effect": -3.0
+        }
+      ],
+      "events": 36385,
+      "chain_ok": true
+    },
+    {
+      "seed": 2,
+      "verdicts": {
+        "reminder_2d_before": "confirmed",
+        "reminder_same_day": "discarded",
+        "friendly_tone": "discarded"
+      },
+      "correct_law": true,
+      "false_laws": 0,
+      "wrong_condition_laws": 0,
+      "realized_effect": -2.7084019769357495,
+      "laws": [
+        {
+          "id": "reminder_2d_before__income_payday",
+          "says": "A reminder 2 days before the due date reduces days_late by 2.68 (condition: income=payday)",
+          "hypothesis": "reminder_2d_before",
+          "action": "send_reminder",
+          "params": {
+            "when": "2_days_before"
+          },
+          "metric": "days_late",
+          "condition": "income=payday",
+          "effect": -2.680751013823019,
+          "low": -2.9517015033873406,
+          "high": -2.4098005242586975,
+          "rounds": 2,
+          "units": 607,
+          "status": "confirmed",
+          "true_effect": -3.0
+        }
+      ],
+      "events": 36402,
+      "chain_ok": true
+    },
+    {
+      "seed": 3,
+      "verdicts": {
+        "reminder_2d_before": "confirmed",
+        "reminder_same_day": "discarded",
+        "friendly_tone": "discarded"
+      },
+      "correct_law": true,
+      "false_laws": 0,
+      "wrong_condition_laws": 0,
+      "realized_effect": -2.6862745098039214,
+      "laws": [
+        {
+          "id": "reminder_2d_before__income_payday",
+          "says": "A reminder 2 days before the due date reduces days_late by 2.77 (condition: income=payday)",
+          "hypothesis": "reminder_2d_before",
+          "action": "send_reminder",
+          "params": {
+            "when": "2_days_before"
+          },
+          "metric": "days_late",
+          "condition": "income=payday",
+          "effect": -2.771908369203268,
+          "low": -3.0553056425528107,
+          "high": -2.4885110958537258,
+          "rounds": 2,
+          "units": 612,
+          "status": "confirmed",
+          "true_effect": -3.0
+        }
+      ],
+      "events": 36470,
+      "chain_ok": true
+    },
+    {
+      "seed": 4,
+      "verdicts": {
+        "reminder_2d_before": "confirmed",
+        "reminder_same_day": "discarded",
+        "friendly_tone": "discarded"
+      },
+      "correct_law": true,
+      "false_laws": 0,
+      "wrong_condition_laws": 0,
+      "realized_effect": -2.675767918088737,
+      "laws": [
+        {
+          "id": "reminder_2d_before__income_payday",
+          "says": "A reminder 2 days before the due date reduces days_late by 2.94 (condition: income=payday)",
+          "hypothesis": "reminder_2d_before",
+          "action": "send_reminder",
+          "params": {
+            "when": "2_days_before"
+          },
+          "metric": "days_late",
+          "condition": "income=payday",
+          "effect": -2.9356379106693193,
+          "low": -3.1936749859811493,
+          "high": -2.6776008353574894,
+          "rounds": 2,
+          "units": 586,
+          "status": "confirmed",
+          "true_effect": -3.0
+        }
+      ],
+      "events": 36571,
+      "chain_ok": true
+    },
+    {
+      "seed": 5,
+      "verdicts": {
+        "reminder_2d_before": "confirmed",
+        "reminder_same_day": "discarded",
+        "friendly_tone": "discarded"
+      },
+      "correct_law": true,
+      "false_laws": 0,
+      "wrong_condition_laws": 0,
+      "realized_effect": -2.689419795221843,
+      "laws": [
+        {
+          "id": "reminder_2d_before__income_payday",
+          "says": "A reminder 2 days before the due date reduces days_late by 2.72 (condition: income=payday)",
+          "hypothesis": "reminder_2d_before",
+          "action": "send_reminder",
+          "params": {
+            "when": "2_days_before"
+          },
+          "metric": "days_late",
+          "condition": "income=payday",
+          "effect": -2.715678424108629,
+          "low": -3.011281642263227,
+          "high": -2.4200752059540314,
+          "rounds": 2,
+          "units": 586,
+          "status": "confirmed",
+          "true_effect": -3.0
+        }
+      ],
+      "events": 36052,
+      "chain_ok": true
+    },
+    {
+      "seed": 6,
+      "verdicts": {
+        "reminder_2d_before": "confirmed",
+        "reminder_same_day": "discarded",
+        "friendly_tone": "discarded"
+      },
+      "correct_law": true,
+      "false_laws": 0,
+      "wrong_condition_laws": 0,
+      "realized_effect": -2.717391304347826,
+      "laws": [
+        {
+          "id": "reminder_2d_before__income_payday",
+          "says": "A reminder 2 days before the due date reduces days_late by 2.48 (condition: income=payday)",
+          "hypothesis": "reminder_2d_before",
+          "action": "send_reminder",
+          "params": {
+            "when": "2_days_before"
+          },
+          "metric": "days_late",
+          "condition": "income=payday",
+          "effect": -2.4842748732925894,
+          "low": -2.7519068705174656,
+          "high": -2.2166428760677133,
+          "rounds": 2,
+          "units": 598,
+          "status": "confirmed",
+          "true_effect": -3.0
+        }
+      ],
+      "events": 36329,
+      "chain_ok": true
+    },
+    {
+      "seed": 7,
+      "verdicts": {
+        "reminder_2d_before": "confirmed",
+        "reminder_same_day": "discarded",
+        "friendly_tone": "discarded"
+      },
+      "correct_law": true,
+      "false_laws": 0,
+      "wrong_condition_laws": 0,
+      "realized_effect": -2.6943521594684388,
+      "laws": [
+        {
+          "id": "reminder_2d_before__income_payday",
+          "says": "A reminder 2 days before the due date reduces days_late by 2.39 (condition: income=payday)",
+          "hypothesis": "reminder_2d_before",
+          "action": "send_reminder",
+          "params": {
+            "when": "2_days_before"
+          },
+          "metric": "days_late",
+          "condition": "income=payday",
+          "effect": -2.3855508585101792,
+          "low": -2.666902032913576,
+          "high": -2.1041996841067823,
+          "rounds": 2,
+          "units": 602,
+          "status": "confirmed",
+          "true_effect": -3.0
+        }
+      ],
+      "events": 36383,
+      "chain_ok": true
+    },
+    {
+      "seed": 8,
+      "verdicts": {
+        "reminder_2d_before": "confirmed",
+        "reminder_same_day": "discarded",
+        "friendly_tone": "discarded"
+      },
+      "correct_law": true,
+      "false_laws": 0,
+      "wrong_condition_laws": 0,
+      "realized_effect": -2.681281618887015,
+      "laws": [
+        {
+          "id": "reminder_2d_before__income_payday",
+          "says": "A reminder 2 days before the due date reduces days_late by 2.48 (condition: income=payday)",
+          "hypothesis": "reminder_2d_before",
+          "action": "send_reminder",
+          "params": {
+            "when": "2_days_before"
+          },
+          "metric": "days_late",
+          "condition": "income=payday",
+          "effect": -2.4816997800808154,
+          "low": -2.770472433669127,
+          "high": -2.1929271264925037,
+          "rounds": 2,
+          "units": 593,
+          "status": "confirmed",
+          "true_effect": -3.0
+        }
+      ],
+      "events": 36278,
+      "chain_ok": true
+    },
+    {
+      "seed": 9,
+      "verdicts": {
+        "reminder_2d_before": "confirmed",
+        "reminder_same_day": "discarded",
+        "friendly_tone": "discarded"
+      },
+      "correct_law": true,
+      "false_laws": 0,
+      "wrong_condition_laws": 0,
+      "realized_effect": -2.6560402684563758,
+      "laws": [
+        {
+          "id": "reminder_2d_before__income_payday",
+          "says": "A reminder 2 days before the due date reduces days_late by 2.96 (condition: income=payday)",
+          "hypothesis": "reminder_2d_before",
+          "action": "send_reminder",
+          "params": {
+            "when": "2_days_before"
+          },
+          "metric": "days_late",
+          "condition": "income=payday",
+          "effect": -2.9607237894030667,
+          "low": -3.2386738381504614,
+          "high": -2.682773740655672,
+          "rounds": 2,
+          "units": 596,
+          "status": "confirmed",
+          "true_effect": -3.0
+        }
+      ],
+      "events": 36481,
+      "chain_ok": true
+    },
+    {
+      "seed": 10,
+      "verdicts": {
+        "reminder_2d_before": "confirmed",
+        "reminder_same_day": "discarded",
+        "friendly_tone": "discarded"
+      },
+      "correct_law": true,
+      "false_laws": 0,
+      "wrong_condition_laws": 0,
+      "realized_effect": -2.6964586846543,
+      "laws": [
+        {
+          "id": "reminder_2d_before__income_payday",
+          "says": "A reminder 2 days before the due date reduces days_late by 2.85 (condition: income=payday)",
+          "hypothesis": "reminder_2d_before",
+          "action": "send_reminder",
+          "params": {
+            "when": "2_days_before"
+          },
+          "metric": "days_late",
+          "condition": "income=payday",
+          "effect": -2.8490547146212326,
+          "low": -3.1259560998880245,
+          "high": -2.5721533293544407,
+          "rounds": 2,
+          "units": 593,
+          "status": "confirmed",
+          "true_effect": -3.0
+        }
+      ],
+      "events": 36324,
+      "chain_ok": true
+    }
+  ]
+}
