@@ -68,6 +68,9 @@ class Config:
     z_floor: float = 1.0
     rules: tuple[int, ...] = (10, 15, 20, 30)
     cure_days: int = 30  # also score each rule with a 30-day cure period
+    # hidden truth of the world; the benchmark keeps the defaults
+    shock_sector: str = "transport"
+    shock_day: int = 100
 
 
 @dataclass
@@ -82,6 +85,10 @@ class Result:
     realized_effect: float | None = None  # what the true law really did, on average
     events: int = 0
     chain_ok: bool = False
+    # kept for explanation (findings, the demo); not part of the score
+    log: EventLog | None = field(default=None, repr=False, compare=False)
+    graph: Graph | None = field(default=None, repr=False, compare=False)
+    world: FintechWorld | None = field(default=None, repr=False, compare=False)
 
 
 class Episodes:
@@ -123,7 +130,7 @@ def attributes_of(b) -> dict[str, str]:
 
 
 def run(cfg: Config) -> Result:
-    world = FintechWorld(seed=cfg.seed, n=cfg.n, days=cfg.days)
+    world = FintechWorld(seed=cfg.seed, n=cfg.n, days=cfg.days, shock_day=cfg.shock_day, shock_sector=cfg.shock_sector)
     rng = random.Random(cfg.seed + 10_000)
 
     log = EventLog()
@@ -288,6 +295,7 @@ def run(cfg: Config) -> Result:
     log.verify(head=log.head())
     res.chain_ok = True
     res.events = len(log)
+    res.log, res.graph, res.world = log, graph, world
     return res
 
 

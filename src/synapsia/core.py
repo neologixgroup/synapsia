@@ -82,6 +82,7 @@ class SynapsIANetworkCore:
     group_warmup: int = 30
     _members: dict[str, dict[str, float]] = field(default_factory=dict)
     _members_size: int = -1
+    _group_surprised: set[str] = field(default_factory=set)
 
     # --- setup ----------------------------------------------------------------
 
@@ -114,7 +115,13 @@ class SynapsIANetworkCore:
         spec = self.metrics[metric]
         exp = self.expectation(node, metric, group)
         surprise = exp.surprise(value)
-        self.log.append(t, kind, node, {**(data or {}), metric: value, "intervened": intervened}, self.source)
+        # what was expected is logged with the fact, so any later claim about
+        # "expected vs observed" can be checked against the log itself
+        self.log.append(
+            t, kind, node,
+            {**(data or {}), metric: value, "expected": round(exp.alert_mean, 4), "intervened": intervened},
+            self.source,
+        )
         exp.observe(value, intervened)
         if not intervened:
             self.pools[metric].observe(group, value - exp.law_offset)
@@ -211,8 +218,11 @@ class SynapsIANetworkCore:
                 est = self._groups[group] = Estimator(0.0, 1e-4, weight=1.0, decay=0.98, min_var=1e-4)
             z = est.z(value)
             ready = est.n >= self.group_warmup
+            normal = est.mean
             est.update(value)
             excess = z - self.z_floor - 1.0
+            if ready:
+                self._log_group_state(t, group, excess > 0, z, value, normal)
             if ready and excess > 0:
                 push = min(excess, 5.0) * self.spread_share * 0.5
                 for m, w in members.items():
@@ -222,6 +232,16 @@ class SynapsIANetworkCore:
             target = signals.setdefault(node, {})
             for k, v in parts.items():
                 target[k] = target.get(k, 0.0) + v
+
+    def _log_group_state(self, t: float, group: str, surprised: bool, z: float, value: float, normal: float) -> None:
+        """Log when a whole group starts or stops deviating from what is
+        normal for it. Only the changes are logged, not every tick."""
+        if surprised and group not in self._group_surprised:
+            self._group_surprised.add(group)
+            self.log.append(t, "group_surprise", group, {"z": round(z, 3), "signal": round(value, 5), "normal": round(normal, 5)}, self.source)
+        elif not surprised and group in self._group_surprised:
+            self._group_surprised.discard(group)
+            self.log.append(t, "group_settled", group, {"z": round(z, 3)}, self.source)
 
     def _group_members(self) -> dict[str, dict[str, float]]:
         size = hash(tuple(sorted((a, b, w) for a, nbs in self.graph.edges.items() for b, w in nbs.items())))

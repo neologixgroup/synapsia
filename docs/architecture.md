@@ -32,3 +32,16 @@ facts ──► exact memory (signed log) ──► living expectations ──�
 | Continuous science | Given hypotheses, randomised groups, replication | Hypotheses proposed by a language model, experiment choice by expected information gain |
 | Actions with permission | Typed actions, policies, budgets, approval, pause, compensation | Per-node schedules, simulation before activation |
 | Router, agents, API | Not yet | Query router and API |
+
+## From findings to words (version 0.2)
+
+```
+signed log ──► findings (facts + event numbers) ──► narrator (templates) ──► confidence layer ──► answer
+                     ▲                                                          │
+                     └──────────────── "prove it": the cited events ◄───────────┘
+```
+
+* `findings.collect(log, graph)` reads what the log supports: chain integrity, groups whose alerts exceed what their size explains (`z` ≥ 3), confirmed laws and discarded hypotheses. Facts that need something outside the log (a score against a simulator's hidden truth) live in findings whose `source` says so.
+* `narrate.Narrator` answers a few intents with Spanish templates. Every sentence names the findings it uses.
+* `verify.check` accepts a sentence only if each number in it can be read from the cited findings, rounded as written (as is, absolute, or as a percentage of a share). Digits inside proper names ("la zona 13") are declared and skipped. Blocked sentences are dropped and counted, and the interface shows the count.
+* The core logs two things for this: what was expected with every observed fact, and when a whole group starts and stops deviating (`group_surprise`, `group_settled`).

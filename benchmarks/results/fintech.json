@@ -25,7 +25,9 @@
         20,
         30
       ],
-      "cure_days": 30
+      "cure_days": 30,
+      "shock_sector": "transport",
+      "shock_day": 100
     },
     "SynapsIA, threshold 20": {
       "n": 2000,
@@ -40,7 +42,9 @@
         20,
         30
       ],
-      "cure_days": 30
+      "cure_days": 30,
+      "shock_sector": "transport",
+      "shock_day": 100
     },
     "SynapsIA, threshold 20, no propagation": {
       "n": 2000,
@@ -55,7 +59,9 @@
         20,
         30
       ],
-      "cure_days": 30
+      "cure_days": 30,
+      "shock_sector": "transport",
+      "shock_day": 100
     }
   },
   "detection": {
@@ -169,7 +175,7 @@
           "true_effect": -3.0
         }
       ],
-      "events": 36385,
+      "events": 36994,
       "chain_ok": true
     },
     {
@@ -203,7 +209,7 @@
           "true_effect": -3.0
         }
       ],
-      "events": 36402,
+      "events": 36953,
       "chain_ok": true
     },
     {
@@ -237,7 +243,7 @@
           "true_effect": -3.0
         }
       ],
-      "events": 36470,
+      "events": 37069,
       "chain_ok": true
     },
     {
@@ -271,7 +277,7 @@
           "true_effect": -3.0
         }
       ],
-      "events": 36571,
+      "events": 37100,
       "chain_ok": true
     },
     {
@@ -305,7 +311,7 @@
           "true_effect": -3.0
         }
       ],
-      "events": 36052,
+      "events": 36688,
       "chain_ok": true
     },
     {
@@ -339,7 +345,7 @@
           "true_effect": -3.0
         }
       ],
-      "events": 36329,
+      "events": 36840,
       "chain_ok": true
     },
     {
@@ -373,7 +379,7 @@
           "true_effect": -3.0
         }
       ],
-      "events": 36383,
+      "events": 36918,
       "chain_ok": true
     },
     {
@@ -407,7 +413,7 @@
           "true_effect": -3.0
         }
       ],
-      "events": 36278,
+      "events": 36825,
       "chain_ok": true
     },
     {
@@ -441,7 +447,7 @@
           "true_effect": -3.0
         }
       ],
-      "events": 36481,
+      "events": 37067,
       "chain_ok": true
     },
     {
@@ -475,7 +481,7 @@
           "true_effect": -3.0
         }
       ],
-      "events": 36324,
+      "events": 36903,
       "chain_ok": true
     }
   ]
